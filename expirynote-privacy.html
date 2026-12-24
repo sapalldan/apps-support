@@ -245,7 +245,7 @@ body.lang-th span[data-lang="th"], body.lang-th a[data-lang="th"] { display: inl
   <p>ExpiryNote is built with a privacy-first design. We do not collect, sell, rent, or track your personal data. You can use ExpiryNote without creating an account or signing in.</p>
 
   <h2>2. Data Stored on Your Device</h2>
-  <p>All tracked items, warranty dates, return windows, notes, receipt photos, and imported PDF previews are stored locally on your iPhone using Apple SwiftData and App Groups (solely to display your own Home Screen widgets).</p>
+  <p>All tracked items, warranty dates, return windows, notes, receipt photos, and imported PDF previews are stored locally on your iPhone using Apple SwiftData and App Groups (solely to display your own Home Screen widgets). Your data stays on your device until you delete it. You can delete individual items in the app, or delete the app to remove all of its data from your device. Your data may be included in your own iPhone backups, depending on your Apple settings.</p>
 
   <h2>3. Camera, Photos, and On-Device OCR</h2>
   <p>Camera and photo library permissions are used strictly when you choose to scan a barcode, capture a receipt or product label, or attach an existing photo. All receipt and label text recognition runs 100% on-device using Apple Vision and PDFKit. Photos never leave your device.</p>
@@ -253,7 +253,7 @@ body.lang-th span[data-lang="th"], body.lang-th a[data-lang="th"] { display: inl
   <h2>4. Optional Public Lookups</h2>
   <ul>
     <li><strong>Barcode Lookup:</strong> When you scan a retail product barcode, ExpiryNote may query public open product databases (Open Food Facts, Open Beauty Facts, Open Products Facts, or UPCitemdb) using only the numeric barcode digits to suggest a product name. No personal identity, location, or receipt image is sent.</li>
-    <li><strong>Exchange Rates:</strong> To estimate multi-currency totals, ExpiryNote periodically refreshes public exchange rates from Frankfurter (European Central Bank data). No personal data is transmitted.</li>
+    <li><strong>Exchange Rates:</strong> To estimate multi-currency totals, ExpiryNote periodically refreshes public exchange rates from Frankfurter (European Central Bank data), or ExchangeRate-API as a backup. No personal data is transmitted.</li>
   </ul>
 
   <h2>5. Face ID / Touch ID and Notifications</h2>
@@ -274,7 +274,7 @@ body.lang-th span[data-lang="th"], body.lang-th a[data-lang="th"] { display: inl
   <p>ExpiryNote ออกแบบโดยยึดความเป็นส่วนตัวเป็นหลัก แอพไม่เก็บ ไม่ขาย และไม่ติดตามข้อมูลส่วนบุคคลของคุณ สามารถใช้งานได้ทันทีโดยไม่ต้องสมัครบัญชี</p>
 
   <h2>2. การจัดเก็บข้อมูลบนอุปกรณ์</h2>
-  <p>ข้อมูลสินค้า วันหมดอายุ ระยะประกัน บันทึกย่อ รูปใบเสร็จ และภาพเอกสาร PDF ทั้งหมดถูกจัดเก็บไว้ในเครื่อง iPhone ของคุณผ่าน Apple SwiftData และ App Groups เพื่อแสดงผลบนวิดเจ็ตของคุณเท่านั้น</p>
+  <p>ข้อมูลสินค้า วันหมดอายุ ระยะประกัน บันทึกย่อ รูปใบเสร็จ และภาพเอกสาร PDF ทั้งหมดถูกจัดเก็บไว้ในเครื่อง iPhone ของคุณผ่าน Apple SwiftData และ App Groups เพื่อแสดงผลบนวิดเจ็ตของคุณเท่านั้น ข้อมูลจะอยู่ในเครื่องจนกว่าคุณจะลบ คุณลบแต่ละรายการได้ในแอพ หรือลบแอพเพื่อลบข้อมูลทั้งหมดออกจากเครื่อง ข้อมูลอาจรวมอยู่ในการสำรองข้อมูล iPhone ของคุณ ตามที่คุณตั้งค่าไว้กับ Apple</p>
 
   <h2>3. กล้อง รูปภาพ และระบบ OCR บนเครื่อง</h2>
   <p>สิทธิ์กล้องและคลังรูปภาพใช้เฉพาะเมื่อคุณเลือกสแกนบาร์โค้ด ถ่ายรูปใบเสร็จ/ฉลากสินค้า หรือเลือกรูปแนบเองเท่านั้น การอ่านข้อความจากภาพและไฟล์ PDF ประมวลผลบนเครื่อง iPhone 100% ด้วย Apple Vision และ PDFKit โดยไม่มีการส่งรูปภาพออกไปภายนอก</p>
@@ -282,7 +282,7 @@ body.lang-th span[data-lang="th"], body.lang-th a[data-lang="th"] { display: inl
   <h2>4. การเชื่อมต่อข้อมูลสาธารณะ (ไม่ส่งข้อมูลส่วนตัว)</h2>
   <ul>
     <li><strong>ค้นหาชื่อสินค้าจากบาร์โค้ด:</strong> เมื่อคุณสแกนบาร์โค้ดสินค้า แอพอาจส่งเฉพาะตัวเลขบาร์โค้ดไปยังฐานข้อมูลสินค้าสาธารณะ (Open Food Facts, Open Beauty Facts, Open Products Facts หรือ UPCitemdb) เพื่อเติมชื่อสินค้า โดยไม่มีการส่งข้อมูลตัวตนหรือรูปภาพใดๆ</li>
-    <li><strong>อัตราแลกเปลี่ยน:</strong> แอพอาจอัปเดตอัตราแลกเปลี่ยนสาธารณะจาก Frankfurter (ข้อมูลธนาคารกลางยุโรป) เพื่อคำนวณยอดประมาณการหลายสกุลเงิน โดยไม่มีการส่งข้อมูลผู้ใช้</li>
+    <li><strong>อัตราแลกเปลี่ยน:</strong> แอพอาจอัปเดตอัตราแลกเปลี่ยนสาธารณะจาก Frankfurter (ข้อมูลธนาคารกลางยุโรป) หรือ ExchangeRate-API เป็นแหล่งสำรอง เพื่อคำนวณยอดประมาณการหลายสกุลเงิน โดยไม่มีการส่งข้อมูลผู้ใช้</li>
   </ul>
 
   <h2>5. Face ID / Touch ID และการแจ้งเตือน</h2>
