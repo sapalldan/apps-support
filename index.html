@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Support & Privacy Policy</title>
+  <style>
+:root {
+  --bg: #F8F7F4;
+  --card: #FFFFFF;
+  --ink: #131C2A;
+  --muted: #5B6472;
+  --border: #E6E4DF;
+  --surface: #F2F0EC;
+  --teal: #0D7A73;
+  --teal-soft: rgba(13, 122, 115, 0.11);
+  --indigo: #3949AB;
+  --indigo-soft: rgba(57, 73, 171, 0.11);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1318;
+    --card: #182027;
+    --ink: #F4F6F8;
+    --muted: #9BA7B4;
+    --border: rgba(255,255,255,0.10);
+    --surface: rgba(255,255,255,0.06);
+    --teal: #2DC9B9;
+    --teal-soft: rgba(45, 201, 185, 0.14);
+    --indigo: #7C8CFF;
+    --indigo-soft: rgba(124, 140, 255, 0.15);
+    --amber: #F59E0B;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Rounded", "Helvetica Neue", "Noto Sans Thai", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+header.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 18px;
+}
+.badge-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent, var(--teal));
+  display: inline-block;
+}
+.lang-toggle {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+.lang-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.lang-toggle button.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.hero {
+  background: linear-gradient(135deg, #131D2A 0%, #11363E 55%, #0E494B 100%);
+  color: #FFFFFF;
+  border-radius: 24px;
+  padding: 28px 26px;
+  margin-bottom: 22px;
+  box-shadow: 0 12px 30px rgba(19, 29, 42, 0.16);
+}
+.hero.indigo {
+  background: linear-gradient(135deg, #141936 0%, #232D68 55%, #2E3D8F 100%);
+}
+.hero .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-bottom: 6px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.hero p {
+  margin: 0;
+  opacity: 0.88;
+  font-size: 15px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03), 0 10px 24px rgba(0,0,0,0.04);
+}
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.card h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.card p, .card li {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.card ul {
+  padding-left: 20px;
+  margin: 8px 0 0;
+}
+.card li { margin-bottom: 6px; }
+.notice {
+  background: var(--amber-soft);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-top: 14px;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.btn-primary {
+  background: var(--accent, var(--teal));
+  color: #FFFFFF;
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--teal-soft);
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.pill.indigo {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+footer {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+footer a { color: var(--muted); text-decoration: underline; }
+[data-lang="th"] { display: none; }
+body.lang-th [data-lang="en"] { display: none; }
+body.lang-th [data-lang="th"] { display: block; }
+body.lang-th span[data-lang="th"], body.lang-th a[data-lang="th"] { display: inline-flex; }
+ :root { --accent: #0D7A73; }</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="badge-dot"></span><span>App Support</span></a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-th" onclick="setLang('th')">ไทย</button>
+      </div>
+    </header>
+    
+<div class="hero">
+  <div class="eyebrow">PRIVATE IOS UTILITIES</div>
+  <h1 data-lang="en">Calm, Privacy-First iOS Apps</h1>
+  <h1 data-lang="th">แอพ iOS เรียบง่าย เน้นความเป็นส่วนตัว</h1>
+  <p data-lang="en">Official support center and privacy policies for ExpiryNote and DueNote. Everything stays privately on your iPhone with zero cloud accounts.</p>
+  <p data-lang="th">ศูนย์ช่วยเหลือและนโยบายความเป็นส่วนตัวอย่างเป็นทางการของ ExpiryNote และ DueNote ข้อมูลทั้งหมดเก็บไว้บน iPhone ของคุณโดยไม่ต้องสร้างบัญชี</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <span class="pill">ExpiryNote</span>
+    <h2 data-lang="en">Expiry, Warranty & Receipt Vault</h2>
+    <h2 data-lang="th">จดวันหมดอายุ ประกันสินค้า และใบเสร็จ</h2>
+    <p data-lang="en">Scan barcodes, skincare labels, receipts, and PDF invoices directly on your iPhone. Track up to 25 items free with Face ID lock included.</p>
+    <p data-lang="th">สแกนบาร์โค้ด ฉลากสกินแคร์ ใบเสร็จ และไฟล์ PDF บน iPhone ได้ทันที ใช้งานฟรี 25 รายการ พร้อมล็อก Face ID ฟรี</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="expirynote-support.html">Support &amp; FAQ</a>
+      <a class="btn btn-secondary" href="expirynote-privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="pill indigo">DueNote</span>
+    <h2 data-lang="en">Installment &amp; Monthly Bill Tracker</h2>
+    <h2 data-lang="th">ติดตามยอดผ่อนชำระและบิลรายเดือน</h2>
+    <p data-lang="en">Track 0% credit card installments, Pay in 4 plans, and monthly bills privately using wallet nicknames only with zero bank logins.</p>
+    <p data-lang="th">ติดตามผ่อนบัตร 0% แผนผ่อนรายงวด และบิลประจำเดือนอย่างเป็นส่วนตัว ใช้เฉพาะชื่อเล่นบัตรโดยไม่เชื่อมบัญชีธนาคาร</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" style="background: var(--indigo);" href="duenote-support.html">Support &amp; FAQ</a>
+      <a class="btn btn-secondary" href="duenote-privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</div>
+
+    <footer>
+      <span>Contact: <a href="mailto:surdanappsupport@gmail.com">surdanappsupport@gmail.com</a></span>
+      <span><a href="index.html">Home</a> &nbsp; <a href="expirynote-privacy.html">ExpiryNote Privacy</a> &nbsp; <a href="duenote-privacy.html">DueNote Privacy</a></span>
+    </footer>
+  </div>
+  
+<script>
+function setLang(l) {
+  document.body.classList.toggle('lang-th', l === 'th');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-th').classList.toggle('active', l === 'th');
+  try { localStorage.setItem('site_lang', l); } catch(e) {}
+}
+(function() {
+  var saved = null;
+  try { saved = localStorage.getItem('site_lang'); } catch(e) {}
+  if (saved === 'th' || (!saved && navigator.language && navigator.language.toLowerCase().startsWith('th'))) {
+    setLang('th');
+  }
+})();
+</script>
+
+</body>
+</html>
