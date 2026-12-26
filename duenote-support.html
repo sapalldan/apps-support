@@ -6,33 +6,31 @@
   <title>DueNote Support</title>
   <style>
 :root {
-  --bg: #F8F7F4;
+  --bg: #F3F9FE;
   --card: #FFFFFF;
-  --ink: #131C2A;
-  --muted: #5B6472;
-  --border: #E6E4DF;
-  --surface: #F2F0EC;
-  --teal: #0D7A73;
-  --teal-soft: rgba(13, 122, 115, 0.11);
-  --indigo: #3949AB;
-  --indigo-soft: rgba(57, 73, 171, 0.11);
-  --amber: #D97706;
-  --amber-soft: rgba(217, 119, 6, 0.12);
+  --ink: #0B2A52;
+  --muted: #47607F;
+  --border: #D6E6F5;
+  --surface: #E6F1FB;
+  --accent: #1B57B5;
+  --button: #0B2A52;
+  --on-button: #FFFFFF;
+  --sky: #F3F9FE;
+  --water: #B4D8F7;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0E1318;
-    --card: #182027;
-    --ink: #F4F6F8;
-    --muted: #9BA7B4;
-    --border: rgba(255,255,255,0.10);
-    --surface: rgba(255,255,255,0.06);
-    --teal: #2DC9B9;
-    --teal-soft: rgba(45, 201, 185, 0.14);
-    --indigo: #7C8CFF;
-    --indigo-soft: rgba(124, 140, 255, 0.15);
-    --amber: #F59E0B;
-    --amber-soft: rgba(245, 158, 11, 0.15);
+    --bg: #0A182D;
+    --card: #0E2140;
+    --ink: #EAF3FD;
+    --muted: #A9C1DC;
+    --border: rgba(255,255,255,0.12);
+    --surface: rgba(255,255,255,0.08);
+    --accent: #8CC4F8;
+    --button: #E4F0FC;
+    --on-button: #0B2A52;
+    --sky: #0F2341;
+    --water: #1C4470;
   }
 }
 * { box-sizing: border-box; }
@@ -65,12 +63,11 @@ header.topbar {
   font-weight: 700;
   font-size: 18px;
 }
-.badge-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent, var(--teal));
-  display: inline-block;
+.app-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: block;
 }
 .lang-toggle {
   display: inline-flex;
@@ -95,15 +92,12 @@ header.topbar {
   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 .hero {
-  background: linear-gradient(135deg, #131D2A 0%, #11363E 55%, #0E494B 100%);
-  color: #FFFFFF;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--water) 100%);
+  color: var(--ink);
   border-radius: 24px;
   padding: 28px 26px;
   margin-bottom: 22px;
-  box-shadow: 0 12px 30px rgba(19, 29, 42, 0.16);
-}
-.hero.indigo {
-  background: linear-gradient(135deg, #141936 0%, #232D68 55%, #2E3D8F 100%);
+  border: 1px solid var(--border);
 }
 .hero .eyebrow {
   font-size: 11px;
@@ -151,15 +145,8 @@ header.topbar {
   margin: 8px 0 0;
 }
 .card li { margin-bottom: 6px; }
-.notice {
-  background: var(--amber-soft);
-  border: 1px solid rgba(217, 119, 6, 0.25);
-  border-radius: 14px;
-  padding: 13px 16px;
-  font-size: 13.5px;
-  color: var(--ink);
-  margin-top: 14px;
-}
+.card a { color: var(--accent); }
+.card h2:not(:first-child) { margin-top: 24px; }
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -177,8 +164,8 @@ header.topbar {
   font-size: 14px;
 }
 .btn-primary {
-  background: var(--accent, var(--teal));
-  color: #FFFFFF;
+  background: var(--button);
+  color: var(--on-button);
 }
 .btn-secondary {
   background: var(--surface);
@@ -189,20 +176,6 @@ header.topbar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
-}
-.pill {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  background: var(--teal-soft);
-  color: var(--teal);
-  margin-bottom: 10px;
-}
-.pill.indigo {
-  background: var(--indigo-soft);
-  color: var(--indigo);
 }
 footer {
   margin-top: 32px;
@@ -220,48 +193,64 @@ footer a { color: var(--muted); text-decoration: underline; }
 body.lang-th [data-lang="en"] { display: none; }
 body.lang-th [data-lang="th"] { display: block; }
 body.lang-th span[data-lang="th"], body.lang-th a[data-lang="th"] { display: inline-flex; }
- :root { --accent: #3949AB; }</style>
+</style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html"><span class="badge-dot"></span><span>DueNote</span></a>
+      <a class="brand" href="index.html"><img class="app-icon" alt="" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAeKADAAQAAAABAAAAeAAAAAD/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwACAgICAgIDAgIDBAMDAwQFBAQEBAUGBQUFBQUGCAYGBgYGBggICAgICAgICQkJCQkJCwsLCwsMDAwMDAwMDAwM/9sAQwECAgIDAwMFAwMFDAgHCAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM/90ABAAI/9oADAMBAAIRAxEAPwD6386jzqyvOo86v6h9mz+auY1fOo86srzqPOo9mw5jV86jzqZpGn3uuajBpenJ5k87bVHYDuzHsqjkmu41f4b65p/iK10O0BuY73mG52kIAo/eF+u3Z19xjHJrkrYqhSqKlUmk7N/Jb/169jqo4SvVg6lODaul83/X9XOK86jzq9D1f4XazaeIrXSNOLXFpeDct0y4EYUDzPMxwCvUDvkAc5q7q/wm1OHxFbafpReXTrobjcuOYQgHmB8cZ7p65x2NcizjAvl/erVN/Jfr5eTOp5PjVzfu3o0vm/08/M8v86jzq9e1b4Q3g8RW1tpJf+yrgbpJnOWg2Y3g+pbqnucHpV7Vvg+8niK2XSmMWkTDM5LZeHYBuUZ5Jf8AhPY5zwBWCz/Ae7+83Tfpbo/Psv8AgX3eQY/3v3ezS9b9V5ef/BPE/Oo86vedW+EMVx4itpdNIt9JkGbmMN86FMDameT5nr2OT6VyPxW8JWXh6e21XTFWG2uz5LQDokiLncvswHPv9aeFzzCYirTo03rNX9PJ+e/9NCxOR4uhSqVai0i7evmvLb+kzzTzqPOrK86jzq9z2bPF5jV86l82srzqPNpezDmP/9D6O86jzqy/OpPOr+rfZn8xcxq+dR51ZfnUedR7MOY98+BkgbxZdKepsHx+EkdfWAUV8cfAm4/4rox5/wBZYzj8ijf0r7DuJTBbyzhdxjRnC9MlQTjPvX5PxjBrMbLqkfqPCU08vv2bJvpS4r5rf4+XuP3eiwj/AHp2P8kFUpPj1rp/1Wl2if7zSN/UVlHg7NXvTS/7eX+Zs+KstX/Lxv5P/I+oKK+T5vjr4rb7ltYR/wDAJD/N6ypvjb42k4Sa0j/3YF/9mJrePBOZPflXz/yTMZcX4Bbcz+X/AAT7BNfP/wAeptmm6On964mP5Iv+NdZ8K/E+seKNCur3WpRNNHdGNGCKg2bFOMKADyTXn/7QU2230RfWS5P/AI7HUZJgp4fOYYeo03Fvbb4WXnWLjXyidaCspJb7/Ej5986jzqy/Oo86v1n2Z+V8xqedS+dWV51HnU/ZhzH/0fZfOo86snzh60ecPWv679mfy3zGt51HnGsnzh60ecKPZhzHuPwPudvxGslz/rILlf8AyEW/pX3I2GUqwyCMEHuDX5+/Ba4x8StI56/aB/5AevvgyivyXjqlbMIP+4vzkfp/Bk74GS/vP8kcUfAHw5jJZ9Msgc/xSH+Rek/4Rn4ZW33rLSV/3zEf/QjXz5d/CHxrLeTvHHalGkdlYzjkFiRxjNRL8F/GLD52sU+sxP8AJK3/ALPwjX7zNG/v/wDkiFjsSn7mXJfd/kfQx/4VdZc40OPH/XtmoX8YfDOxGEvdLjx2iVD/AOgKa8GX4I+Jif3l7Yx+uDI3/soqwvwN1M8z6vbr/uRO38yKyeW5N/y8xspeif8AkzRY/NfsYSK+a/zR9HaN4j0TX7aS50K4S4hify2ZFKgNgHGGA7Gvn39oS550JO/+lN/6LFeleCPC6+CdMn0/7V9qM8vml9uzB2hcAZPp614d8f74Saro8AP3LeZ/++nA/wDZaXD2GorOYrDtuCvZvf4X6Cz6vVeUy9ukpO10v8SPFPONHnVk+cPWjzhX6z7M/MOY1vOpfOrI84etL51Hsw5j/9Lu/Po8+q2n213ql5Fp9inmXE52xoWVdzdlBYgZPYZ5PFal/wCGfFGl5OoaVeQgdWMLlf8AvpQR+tf2JKdOMlCUkn2vqfyvGnUlHnjFtd7FTz6PPrJM+DtOQR2PWjz619mZ8x7R8F5c/EnST/d+0N+UD194SXqopZjwASa+A/gi27x7DP2gtbhz+KhP/Zq+udX1GeTT7qGzK/aHgkWLccL5hQhMnsM4ya/KuNaPPmEV2ivzZ+k8I1OTAy85P8kfnPqn/BQP4iQXtzb2nh/RBHFLIiM/2liVViATiUckCuXuv+CgPxdfPkaboMP/AG7zv/6FPXnbfsa/GaWRjNPo6Ekkn7XKeT16Q1Yj/Yn+KMh/f6xosP8A20uH/lEK9p0sijtCP5miqY57zZqXv7eHx0nyIbjSbfP/ADzsFP8A6Md64vUP2zf2gb0Ef8JMLcf9MLO0T9fKJrtIP2GPGMmPtnirTYh38u3nk/8AQitdBafsIA4OoeMz7iCwA/V5v6Vm8Rk8fhpw/wDAf+AVbFPeb+//AIJ9k/sw+N/Fni/4P2HiLxnqMup6je3V2/2ibaGMSTGNFwoUYG044rmPjLqf2rxZHCDn7PZxr+LMz/yIr0P4eeE7P4eeC9J8F6fO9xBpUHkiaRQryksXZ2C8AszE8V534i8CeKvE/ie+1FI4re2kkCxSTyAZRFCghU3Ng4zyBXn5HWwtPMauJqyUI2dr6bvRJenQ588p162DhQpRcpNq9tdk9/meT+fR59e16f8AB+wiKtrWqSSf3o7VAv4bnz/IV0uoaV4B8GaTLqY0mKQwjCPdsbiWSQ/dVQ/yAk+icDntX1EuKMG5qnh1Ko3orKyv87fgmfMx4cxSi512oJau7v8Alf8ANHzf54PIIo8+q2o6tPqd9Nf3O0PMxYqgCoo7KqjgADgCqfn19LGnJpNrU+flJXdnof/T0luHRg6MVZSCCDggjkEH1r7M+FXxDXxZpp0+/kxq1kgEnODPGOBKPfs49ee9fDnnVp6Nr1/oGp2+r6ZL5VzbOGU9j6qw7qw4I9K/r7O8khj8O4PSS+F+fb0fX7z+YMozWeCrc/2Xuv66o/Rm90jR9UUrqVha3YP/AD3hjkP5sM/rXGX/AMJ/h5qGS+lG1Y/xWk0kWP8AgJLL+lafgvxfp3jTQ4tYscK33LiHOWhlA+ZD7d1PcV1ua/Ifa4vCVHSU5Qa0aTa/Jn6b7PDYmCqOKkn1aTPMNG+HOj+B7+XV9DmvLppojAYZgjFFLBsqyhSemOlWrrxLBA+y43wt0xIrIf1ArvJjk1A6JMpjmVXU9VYAj8jWGJxFevP2lWfM+7NaFCjRjyU4WXkeenxDBJ91wfxoGrI/Rq6O68J6BdZJtVhY/wAUJMf6Dj9K5688GQ2kTT2+oeVGg5+0AbR/wIY/lWC9ptY2/dgdQQDJaqFz4gt4OM7mPQDkk+wrMsNNF87q92pVDjEedzD1G4Dg/SulgsLOyGbeIBu7nlj/AMCPNU6da9paAp0rXWpQtb7Vrlg3kC3i9ZT85Hsg5/PFdN57MOuPpWWclqtBuKpUl11JdR9NB7yqis7kKqgkknAAHUk18p+PfGLeJtU2WrH7BaErAOm89GlI/wBrt6D6mu1+LPjYW0Z8LabJ+9kAN46n7qHkRZ9W6t7cd6+efOr9K4TyPkj9drLV/D5Lv8+nl6nwXEubc0vqlJ6L4vN9vl+foa3nGl84+tZPnUebX2/sz5LmP//U1dP8H65egPKotIz3lPzf98Dn88V1tr4D0+MA3dxLMe4XEa/1P61par418J6ISupapbRuOsav5kn/AHxHuNcFffHDwlbkrZw3d2R3CLGp/Fzn/wAdr+xnXxVX4VZf11P5UjQXY9x8FS2vgrUTdadGwhnAS5jLs29AeDgkjcvUHHt0NfUFtdW95bx3Vs4kilUMrDuD/nmvzKn+Pi5/0bR+PWS4/oqV0Xh79qrXfD8T2yaJa3EDncqPcSDY3cqQvfuMV8xnvDWJxdq9Ne/1u1qv+B+R9Nkea/Vb0a3wdPJ/5M/RVuuabjFfENr+2XyBf+FhjuYL3+jxf1pt1+1JoWvkw6hb3umwH/lnGqyJj/aZWDN+WPavmFwnmSfv0rL1T/Jn0ks8wjV4zv8AevzR9X6x4ysLAtBZYu5xx8p/dqfdh1+g/OvNb/Vr/VZfNvpS4H3UHCL9F/r1rzXSfiP4E1gqlnrNsrnpHOxgb6YlC/pXapcWzqJElR1PRlYEH6EV2UsreHduR381qcVXH+03krepcSZ4mEkbFWXoQeRXVafr0c+IbzCSdA/RW+vof0riTcQf3xUZuoP736GqrYB1lZwf3GdPHwpPSa+89YC81x3jvxfb+D9Ea8yr3c2Y7WI/xSY5Yj+6nU/gO9UdO8SizxFMWlh9P4l+hPb2rjPEVtp/iTUzqOo24mKL5cSuWKogOQAucZPU8cms8tyOTxK+tRfItfXy/wAx5hnkI4d/V5Xm9PTz/wAj5xnvZ7y5kubh2lnmcu7E5ZmY5JP1Nalnoet32Db2ku0/xONi/m2K9yt7CxtOLW3ii/3EUH8wM0+6u7WyjM19PHboOrSuqD82Ir9HlmVly04HwKotu8mebWPgK6fDajcrGO6RDe35nA/Q1q/8IDp//P3P+SVV1T4reB9Lyv8AaAvJB/BaKZf/AB7hP/HqwP8AhePg/wD5433/AH6T/wCOVn7XFy1Sf3GioLsf/9X5GF4B0pftvvXI/bv9qj7d/tV/ZX1vzP53+qnXfbfej7b71yP273o+3f7VH1vzD6qdd9t96PtvvXI/bvej7d/tUvrfmH1U637YD1rSsPE2raUwbTL64tSP+eMroPyUgVwH273o+3f7VDxSejF9UPc7P4y+PrMADVWmA7Txxy/qVz+tb8X7QPjaMYkWxl92gYf+guK+bft3+1R9u/2qyc6b3SJeBj2Ppk/tC+MCOLfTx/2ykP8A7UrOuPjz47mBEc1rBn/nnbqT/wCP7q+d/t3+1R9u/wBqlzUuyD6jHsex33xT8cagCtxrVyFP8MTCEf8AkMLXIXGrXF2/m3c0k7n+KR2c/m2TXF/bvej7d71qsRFbFLBpbI677b70fbff9a5H7d70v273qvrfmP6of//W/Ov7b70fbfesuiv6o9rI/FPZxNT7b70fbay6KPayD2cTU+2+9H233/Wsuij2sg9nE1PtvvR9t96y6KPayD2cTU+2n1o+2+9ZdFHtZB7OJqfbfej7b71l0Ue1kHs4mp9t96Ptvv8ArWXRR7WQezian233pftvvWVRR7WQezif/9k="><span>DueNote</span></a>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
         <button id="btn-th" onclick="setLang('th')">ไทย</button>
       </div>
     </header>
     
-<div class="hero indigo">
+<div class="hero">
   <div class="eyebrow">DUENOTE SUPPORT</div>
   <h1 data-lang="en">How can we help?</h1>
   <h1 data-lang="th">ให้เราช่วยดูแลเรื่องอะไรดีครับ</h1>
   <p data-lang="en">Support and common questions for DueNote installment and monthly bill tracker.</p>
   <p data-lang="th">ศูนย์ช่วยเหลือและคำถามที่พบบ่อยสำหรับแอพ DueNote ติดตามยอดผ่อนและบิลรายเดือน</p>
   <div class="btn-row">
-    <a class="btn btn-primary" style="background: #5C6BC0;" href="mailto:surdanappsupport@gmail.com?subject=DueNote%20Support">Email surdanappsupport@gmail.com</a>
-    <a class="btn btn-secondary" style="background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.22);" href="duenote-privacy.html">Privacy Policy</a>
+    <a class="btn btn-primary" href="mailto:surdanappsupport@gmail.com?subject=DueNote%20Support">Email surdanappsupport@gmail.com</a>
+    <a class="btn btn-secondary" href="duenote-privacy.html">Privacy Policy</a>
   </div>
 </div>
 
 <div class="card" data-lang="en">
-  <h2>Frequently Asked Questions</h2>
+<h2>Frequently Asked Questions</h2>
   <h3>Does DueNote connect to my bank or store credit card numbers?</h3>
-  <p>Never. DueNote uses privacy-first wallet nicknames only (such as "Blue Card" or "PayLater"). You never enter bank logins, card numbers, CVV, or expiry dates.</p>
-  <h3>What is included in the free tier?</h3>
-  <p>Track up to 15 active plans and 3 wallets free forever, including 12-month drop-off forecast, on-device slip OCR scanning, widgets, and Face ID lock.</p>
+  <p>Never. DueNote uses card nicknames only (such as "Blue Card" or "PayLater"). You never enter bank logins, card numbers, CVV, or expiry dates.</p>
+  <h3>What is included in the free version?</h3>
+  <p>Up to 25 active items and 10 cards, free forever. That includes the calendar, the forecast until everything is paid off, slip scanning, widgets, reminders, and Face ID or Touch ID lock.</p>
+  <h3>What does Lifetime Pro add?</h3>
+  <p>Unlimited items and cards, a way to see how paying extra finishes a plan sooner, PDF and CSV export, several reminders per payment, and four more water colors. You pay once. There is no subscription.</p>
+  <h3>What can I scan?</h3>
+  <p>A photo, a picture from the camera, or a PDF, including a PDF with a password. DueNote reads it on your iPhone. Please check the amount and due date before you save.</p>
+  <h3>Which currency does DueNote use?</h3>
+  <p>One main currency for the whole app, taken from your iPhone's region. To change it, open Settings and tap Main Currency. This changes the currency shown, not the amounts you entered. DueNote does not use exchange rates.</p>
+  <h3>Why did I not get a reminder?</h3>
+  <p>Check that Due Date Notifications is on in DueNote's Settings, and that notifications are allowed for DueNote in the iPhone's Settings. Reminders arrive at 9 in the morning.</p>
   <h3>How do I restore Lifetime Pro?</h3>
-  <p>Open DueNote, go to Settings, tap DueNote Pro, and select Restore Purchases using the Apple Account that completed the original purchase.</p>
+  <p>Open DueNote, go to Settings, tap DueNote Pro, and tap Restore Purchases. Use the same Apple Account that made the purchase.</p>
 </div>
 
 <div class="card" data-lang="th">
-  <h2>คำถามที่พบบ่อย</h2>
+<h2>คำถามที่พบบ่อย</h2>
   <h3>DueNote เชื่อมบัญชีธนาคารหรือเก็บเลขบัตรเครดิตไหม?</h3>
-  <p>ไม่เลยครับ DueNote ออกแบบให้ตั้งแค่ชื่อเล่นบัตรหรือกระเป๋าเงิน (เช่น "บัตรสีน้ำเงิน" หรือ "PayLater") ไม่ต้องกรอกเลขบัตร รหัสหลังบัตร หรือล็อกอินธนาคาร</p>
+  <p>ไม่เลยครับ DueNote ใช้แค่ชื่อเล่นของบัตร (เช่น "บัตรสีน้ำเงิน" หรือ "PayLater") ไม่ต้องกรอกเลขบัตร รหัสหลังบัตร วันหมดอายุ หรือล็อกอินธนาคาร</p>
   <h3>เวอร์ชันฟรีใช้งานอะไรได้บ้าง?</h3>
-  <p>ติดตามแผนผ่อนและบิลได้ฟรีสูงสุด 15 รายการ และ 3 บัตรตลอดชีพ พร้อมกราฟพยากรณ์ 12 เดือน สแกนสลิปบนเครื่อง วิดเจ็ต และล็อก Face ID ฟรี</p>
-  <h3>กู้คืนสิทธิ์ Lifetime Pro บนเครื่องใหม่ทำอย่างไร?</h3>
-  <p>เปิดแอพ DueNote เข้าแท็บตั้งค่า (Settings) แตะ DueNote Pro แล้วกด กู้คืนการซื้อ (Restore Purchases) ด้วย Apple Account เดิมครับ</p>
+  <p>เก็บได้ 25 รายการและบัตร 10 ใบ ฟรีตลอดไป พร้อมปฏิทิน หน้าคาดการณ์จนผ่อนหมดทุกยอด สแกนสลิป วิดเจ็ต การเตือน และล็อกแอพด้วย Face ID หรือ Touch ID</p>
+  <h3>Lifetime Pro ได้อะไรเพิ่ม?</h3>
+  <p>เก็บรายการและบัตรได้ไม่จำกัด ลองดูว่าจ่ายเพิ่มแล้วจะหมดเร็วขึ้นเท่าไร ส่งออก PDF และ CSV เตือนได้หลายรอบต่อหนึ่งงวด และสีน้ำเพิ่มอีก 4 แบบ จ่ายครั้งเดียว ไม่มีค่าสมาชิกรายเดือน</p>
+  <h3>สแกนอะไรได้บ้าง?</h3>
+  <p>รูปในเครื่อง ภาพจากกล้อง และไฟล์ PDF รวมถึง PDF ที่ล็อกรหัส แอพอ่านในเครื่อง iPhone ทั้งหมด กรุณาเช็กยอดเงินและวันครบกำหนดก่อนกดบันทึกครับ</p>
+  <h3>DueNote ใช้สกุลเงินอะไร?</h3>
+  <p>ใช้สกุลเงินหลักสกุลเดียวทั้งแอพ ตั้งตามประเทศของ iPhone ถ้าอยากเปลี่ยน ให้เข้าหน้าตั้งค่าแล้วแตะ สกุลเงินหลัก การเปลี่ยนมีผลกับสกุลเงินที่แสดง ไม่ได้แปลงตัวเลขที่ใส่ไว้ และ DueNote ไม่ใช้อัตราแลกเปลี่ยน</p>
+  <h3>ทำไมไม่มีการเตือนขึ้น?</h3>
+  <p>เช็กว่าเปิด แจ้งเตือนวันครบกำหนดจ่าย ในหน้าตั้งค่าของ DueNote แล้ว และอนุญาตการแจ้งเตือนของ DueNote ในการตั้งค่าของ iPhone แล้ว การเตือนจะขึ้นตอน 9 โมงเช้าครับ</p>
+  <h3>กู้คืน Lifetime Pro อย่างไร?</h3>
+  <p>เปิด DueNote เข้าหน้าตั้งค่า แตะ DueNote Pro แล้วแตะ กู้คืนการซื้อ โดยใช้ Apple Account เดิมที่เคยซื้อครับ</p>
 </div>
 
     <footer>
